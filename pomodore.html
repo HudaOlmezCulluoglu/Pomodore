@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pomodoro Sayacı</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #1e1e2e;
+            color: #ffffff;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+            padding: 40px 20px;
+        }
+
+        /* En üst kısımdaki kalın başlık */
+        .header {
+            font-size: 2rem;
+            font-weight: 800;
+            letter-spacing: 2px;
+            color: #ff6b6b;
+            text-transform: uppercase;
+        }
+
+        /* Ekranın ortasındaki sayaç */
+        .timer-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .timer {
+            font-size: 6rem;
+            font-weight: 700;
+            font-variant-numeric: tabular-nums;
+            color: #f5e0dc;
+            background: #2a2a3d;
+            padding: 20px 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Ekranın en altındaki Başla butonu */
+        .footer {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+        }
+
+        .btn-start {
+            background-color: #ff6b6b;
+            color: #ffffff;
+            border: none;
+            padding: 15px 60px;
+            font-size: 1.5rem;
+            font-weight: 700;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 0 5px 15px rgba(255, 107, 107, 0.4);
+        }
+
+        .btn-start:hover {
+            background-color: #ff5252;
+            transform: translateY(-2px);
+        }
+
+        .btn-start:active {
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- En Üst Bölüm -->
+    <div class="header">
+        POMODORO SAYACI
+    </div>
+
+    <!-- Orta Bölüm (Sayaç) -->
+    <div class="timer-container">
+        <div class="timer" id="timer">25:00</div>
+    </div>
+
+    <!-- En Alt Bölüm -->
+    <div class="footer">
+        <button class="btn-start" id="startBtn">BAŞLA</button>
+    </div>
+
+    <script>
+        let timeLeft = 25 * 60; // 25 dakika (saniye cinsinden)
+        let timerId = null;
+
+        const timerElement = document.getElementById('timer');
+        const startBtn = document.getElementById('startBtn');
+
+        function updateDisplay() {
+            const minutes = Math.floor(timeLeft / 60);
+            const seconds = timeLeft % 60;
+            timerElement.textContent = 
+                `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+        }
+
+        function toggleTimer() {
+            if (timerId === null) {
+                // Sayacı Başlat
+                startBtn.textContent = 'DURDUR';
+                startBtn.style.backgroundColor = '#f39c12';
+                
+                timerId = setInterval(() => {
+                    timeLeft--;
+                    updateDisplay();
+
+                    if (timeLeft <= 0) {
+                        clearInterval(timerId);
+                        timerId = null;
+                        alert('Pomodoro süresi bitti!');
+                        timeLeft = 25 * 60;
+                        updateDisplay();
+                        startBtn.textContent = 'BAŞLA';
+                        startBtn.style.backgroundColor = '#ff6b6b';
+                    }
+                }, 1000);
+            } else {
+                // Sayacı Duraklat
+                clearInterval(timerId);
+                timerId = null;
+                startBtn.textContent = 'BAŞLA';
+                startBtn.style.backgroundColor = '#ff6b6b';
+            }
+        }
+
+        startBtn.addEventListener('click', toggleTimer);
+    </script>
+
+</body>
+</html>
